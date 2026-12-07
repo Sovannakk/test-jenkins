@@ -8,12 +8,14 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Checking source code'
+                checkout scm
+                echo 'Source code checked out successfully'
             }
         }
 
         stage('Build') {
             steps {
+                sh 'chmod +x app.sh'
                 sh './app.sh'
             }
         }
