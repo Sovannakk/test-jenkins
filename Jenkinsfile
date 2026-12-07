@@ -1,35 +1,21 @@
-
 pipeline {
     agent any
+
+    triggers {
+        pollSCM('H/1 * * * *')
+    }
 
     stages {
         stage('Checkout') {
             steps {
-                echo 'Source code checked out successfully'
+                echo 'Checking source code'
             }
         }
 
         stage('Build') {
             steps {
-                sh 'chmod +x app.sh'
                 sh './app.sh'
             }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Testing completed successfully'
-            }
-        }
-    }
-
-    post {
-        success {
-            echo 'Git integration test successful!'
-        }
-
-        failure {
-            echo 'Pipeline failed!'
         }
     }
 }
